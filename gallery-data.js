@@ -76,6 +76,18 @@ window.galleryGroups = [
       {
         "src": "assets/gallery/sfl-07.webp",
         "title": "迎新跑拱门"
+      },
+      {
+        "src": "assets/gallery/sfl-08.webp",
+        "title": "2026 届毕业典礼主视觉 · 前程似锦"
+      },
+      {
+        "src": "assets/gallery/sfl-09.webp",
+        "title": "外国语学院文件袋 · 学院标识面"
+      },
+      {
+        "src": "assets/gallery/sfl-10.webp",
+        "title": "外国语学院文件袋 · 英文校名面"
       }
     ]
   },
@@ -126,6 +138,10 @@ window.galleryGroups = [
     "cover": "assets/gallery/lawplus-cover.webp",
     "images": [
       {
+        "src": "assets/gallery/lawplus-07.webp",
+        "title": "思想史与规范性：伦理政治研究的一些思考"
+      },
+      {
         "src": "assets/gallery/lawplus-01.webp",
         "title": "漫画与法律"
       },
@@ -148,10 +164,6 @@ window.galleryGroups = [
       {
         "src": "assets/gallery/lawplus-06.webp",
         "title": "司法体制改革的经济学实证研究"
-      },
-      {
-        "src": "assets/gallery/lawplus-07.webp",
-        "title": "思想史与规范性：伦理政治研究的一些思考"
       },
       {
         "src": "assets/gallery/lawplus-08.webp",

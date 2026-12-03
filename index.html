@@ -8,22 +8,24 @@
   <title>杨溢 Sapphire · 设计作品集</title>
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=exhibit1">
-  <script defer src="gallery-data.js?v=spread4"></script>
+  <script defer src="gallery-data.js?v=selected1"></script>
   <script defer src="projects-data.js?v=exhibit1"></script>
   <script defer src="extracted-works.js?v=spread4"></script>
   <script defer src="studio-motion.js?v=pen5"></script>
   <link rel="stylesheet" href="ink-trail.css?v=exhibit1">
-  <script defer src="app.js?v=pen5"></script>
-  <script defer src="ink-trail.js?v=exhibit1"></script>
+  <script defer src="app.js?v=selected1"></script>
+  <script defer src="ink-trail.js?v=selected1"></script>
   <link rel="stylesheet" href="work-shapes.css?v=exhibit1">
   <link rel="stylesheet" href="series-exhibit.css?v=pen5">
   <link rel="stylesheet" href="brand-orbit.css?v=studio3">
   <link rel="stylesheet" href="exhibit-editorial.css?v=pen5">
   <script defer src="series-exhibit.js?v=studio3"></script>
   <script defer src="brand-orbit.js?v=studio3"></script>
+  <link rel="stylesheet" href="selected.css?v=1">
+  <script defer src="selected.js?v=1"></script>
 </head>
 <body>
-<a class="skip" href="#works">跳到设计作品</a>
+<a class="skip" href="#selected">跳到设计作品</a>
 <main>
   <section class="studio" id="home" aria-labelledby="studio-title">
     <div class="studio-inner">
@@ -68,11 +70,15 @@
           <li><strong>出版实践</strong><span>在商务印书馆参与新媒体运营，在外研社少儿分社参与图书编辑。</span></li>
           <li><strong>产品实践</strong><span>在爱奇艺智能广告中心参与数据分析与广告产品调研。</span></li>
         </ul>
-        <nav class="studio-nav" aria-label="跳到作品"><a href="#campus">校园设计</a><a href="#interests">娱乐周边</a><a href="#projects">数字出版</a><a href="#video">影像</a><a href="#recognition">获奖与报道</a></nav>
+        <nav class="studio-nav" aria-label="跳到作品"><a href="#selected">精选作品</a><a href="#campus">校园设计</a><a href="#interests">娱乐周边</a><a href="#projects">数字出版</a><a href="#video">影像</a><a href="#recognition">获奖与报道</a></nav>
       </div>
     </div>
   </section>
   <div class="folio">
+    <section class="section selected-works" id="selected" aria-labelledby="selected-title">
+      <header class="selected-heading"><h2 id="selected-title" lang="en">Selected</h2><span>精选作品</span></header>
+      <div class="selected-spread" id="selected-spread"></div>
+    </section>
     <section class="section works" id="works" aria-label="平面设计">
       <section id="campus" class="subsection" aria-labelledby="campus-title">
         <div class="campus-grid">
@@ -119,6 +125,14 @@
   </div>
 </main>
 <footer><span class="footer-name"><img src="assets/lettering/sapphire-script.svg" alt="Sapphire" width="217" height="126"></span><h2 class="contact-title">联系方式</h2><a class="email" href="mailto:2401211844@stu.pku.edu.cn">2401211844@stu.pku.edu.cn</a><a href="#home">回到开头</a></footer>
+<nav class="page-bookmark" aria-label="章节目录">
+  <button id="bookmark-toggle" type="button" aria-expanded="false" aria-controls="bookmark-links">目录</button>
+  <div id="bookmark-links" hidden>
+    <a href="#home">关于我</a><a href="#selected">精选作品</a><a href="#campus">校园设计</a>
+    <a href="#interests">娱乐周边</a><a href="#projects">数字出版</a><a href="#video">影像</a>
+    <a href="#recognition">获奖与报道</a>
+  </div>
+</nav>
 <button type="button" class="motion-toggle" id="motion-toggle" aria-label="暂停全站动态" title="暂停全站动态"><span class="motion-symbol" aria-hidden="true"></span><span id="motion-text">暂停动态</span></button>
 <dialog id="viewer" aria-labelledby="viewer-title"><div class="dialog-inner">
   <div class="dialog-heading"><h2 id="viewer-title"></h2><button class="dialog-motion" id="dialog-motion" type="button" aria-label="暂停全站动态">暂停动态</button><button class="close" id="close" type="button" aria-label="关闭详情">×</button></div>

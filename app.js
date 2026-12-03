@@ -139,6 +139,7 @@ function contactSheet(entry, labels, include=()=>true) {
   entry.images.forEach((item,index) => {
     if (!include(item)) return;
     const card = button("design-tile","",()=>openDetail(entry,index,entry.id === "lawplus" ? card : null));
+    if (entry.id === "lawplus") card.dataset.poster = item.src.split("/").pop();
     const display = exhibitionSrc(item);
     const thumb = display === item.src && !item.publication ? "assets/gallery-motion/" + item.src.split("/").pop() : display;
     const art = image(thumb,"");

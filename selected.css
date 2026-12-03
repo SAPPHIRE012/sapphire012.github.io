@@ -1,0 +1,57 @@
+.selected-works { padding-block: clamp(30px, 5vw, 72px) clamp(46px, 6vw, 88px); }
+.selected-heading { display: flex; align-items: baseline; gap: 1rem; color: var(--blue); margin-bottom: clamp(25px, 4vw, 55px); }
+.selected-heading h2 { font: italic 500 clamp(44px, 6.5vw, 85px)/1 Georgia, "Times New Roman", serif; letter-spacing: -.068em; }
+.selected-heading span { font: 500 clamp(13px, 1.3vw, 18px)/1.4 var(--hand); }
+.selected-spread { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: clamp(33px, 4vw, 58px) 3%; }
+.pick { --tilt: -2deg; min-width: 0; text-align: center; }
+.pick figcaption { color: var(--ink); font: 500 clamp(12px, 1.18vw, 16px)/1.55 var(--title); margin: .85em 0 0; }
+.pick-plate { display: flex; justify-content: center; align-items: center; }
+.pick-print { position: relative; display: block; width: 100%; transform: rotate(var(--tilt)); }
+.pick-print img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px #312d3b2b); }
+.pick-graduation { grid-column: span 7; }
+.pick-folder { grid-column: span 5; }
+.pick-folder .pick-plate { padding: 1% 4% 4%; }
+.pick-folder .pick-print { width: 53%; --tilt: -7deg; }
+.pick-folder .pick-print + .pick-print { --tilt: 6deg; margin-left: -11%; translate: 0 5%; }
+.pick-lecture { grid-column: span 3; --tilt: -4deg; }
+.pick-scarf { grid-column: span 4; --tilt: 4deg; }
+.pick-fair { grid-column: span 5; --tilt: -1deg; }
+.pick-reading { grid-column: 2 / span 7; --tilt: -1.4deg; }
+.pick-herbs { grid-column: 9 / span 3; --tilt: 3deg; }
+.pick-herbs .pick-print { max-width: 194px; }
+.pick-print:focus-visible { z-index: 2; }
+@media (hover: hover) { .pick-print:hover { z-index: 2; } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion=playing] .pick-print { transition: transform .28s ease; }
+  html[data-motion=playing] .pick-print:focus-visible { transform: translateY(-4px) rotate(0); }
+  @media (hover: hover) {
+    html[data-motion=playing] .pick-print:hover { transform: translateY(-5px) rotate(0) scale(1.025); }
+  }
+}
+.page-bookmark { position: fixed; z-index: 10; top: 38%; right: 0; display: flex; align-items: flex-start; color: var(--blue); }
+#bookmark-toggle { background: var(--blue); color: var(--paper); font: 500 13px/1 var(--title); letter-spacing: .18em; writing-mode: vertical-rl; padding: 12px 6px 17px; min-width: 25px; clip-path: polygon(0 0,100% 0,100% 100%,50% 91%,0 100%); }
+#bookmark-toggle:focus-visible { background: var(--deep); text-decoration: underline; }
+#bookmark-links { background: var(--paper); border: 1px solid #98a7cc; border-right: 0; border-radius: 1px 0 0 8px; padding: 7px 13px; box-shadow: -3px 5px 14px #34314b17; }
+#bookmark-links a { display: block; font: 500 14px/1.5 var(--title); padding: 6px 3px; }
+#bookmark-links a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .selected-spread { grid-template-columns: repeat(6,minmax(0,1fr)); column-gap: 6%; }
+  .pick-graduation, .pick-fair { grid-column: span 6; }
+  .pick-folder { grid-column: span 4; }
+  .pick-lecture { grid-column: span 2; }
+  .pick-scarf { grid-column: span 3; }
+  .pick-fair { grid-column: span 3; }
+  .pick-reading { grid-column: span 4; }
+  .pick-herbs { grid-column: span 2; }
+  #bookmark-toggle { min-height: 48px; }
+}
+@media (max-height: 500px) { .page-bookmark { top: 6%; } #bookmark-links { max-height: 84vh; overflow-y: auto; } }
+.series-exhibit[data-series=lawplus] .design-tile { z-index: 1; }
+.series-exhibit[data-series=lawplus] [data-poster="lawplus-07.webp"],
+.series-exhibit[data-series=lawplus] [data-poster="lawplus-10.webp"] { z-index: 2; }
+.series-exhibit[data-series=lawplus] [data-poster="lawplus-12.webp"] { z-index: 0; --raise: 8px; --label-gap: 18px; }
+.series-exhibit[data-series=lawplus] .design-tile:is(:focus-visible,:active) { z-index: 4; }
+@media (hover: hover) { .series-exhibit[data-series=lawplus] .design-tile:hover { z-index: 4; } }
+[data-series=sfl] .design-tile:nth-child(8) { --span: 6; --shape: 1.67; }
+[data-series=sfl] .design-tile:nth-child(n+9) { --span: 3; --shape: .705; --paper-width: 112%; --angle: -4deg; }
+[data-series=sfl] .design-tile:nth-child(10) { --angle: 4deg; }

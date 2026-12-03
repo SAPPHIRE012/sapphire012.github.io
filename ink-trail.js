@@ -124,7 +124,7 @@
     curve(drawing.left+drawing.width*.38,under+2,drawing.left+drawing.width*.17,under-2,drawing.left,under);
     curve(drawing.left-inset*.37,under+1,rail(side),under+2,rail(side),under+Math.min(inset*.4,22));
     const homeBottom=Math.max(drawing.bottom,introCopy?.bottom||0);
-    const firstHeading=rect('#works-title')||campus;
+    const firstHeading=rect('#selected-title')||rect('#works-title')||campus;
     passGap(homeBottom+4,firstHeading.top-8,true,false);
 
     const interests=rect('#interests');
