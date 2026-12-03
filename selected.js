@@ -51,38 +51,63 @@
     plate.append(trigger);
   }
 
-  const toggle = byId("bookmark-toggle");
-  const nav = toggle.closest("nav");
-  const links = byId("bookmark-links");
-  let pinned = false;
-  function show(open) {
-    links.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    if (!open) pinned = false;
-  }
-  nav.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") show(true);
+  // Move a print and its caption together. A short press still opens the artwork.
+  let drag;
+  let cancelClick = false;
+  spread.addEventListener("dragstart", event => event.preventDefault());
+  spread.addEventListener("pointerdown", event => {
+    cancelClick = false;
+    const pick = event.target.closest(".pick");
+    if (!pick || event.button !== 0) return;
+    const bounds = spread.getBoundingClientRect();
+    const frame = pick.getBoundingClientRect();
+    drag = { pick, id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      x: Number(pick.dataset.x || 0), y: Number(pick.dataset.y || 0),
+      left: bounds.left - frame.left, right: bounds.right - frame.right,
+      top: bounds.top - frame.top, bottom: bounds.bottom - frame.bottom };
   });
-  nav.addEventListener("pointerleave", () => {
-    if (!pinned && !links.contains(document.activeElement)) show(false);
-  });
-  toggle.addEventListener("click", () => {
-    pinned = !pinned;
-    show(pinned);
-  });
-  links.addEventListener("click", event => {
-    if (event.target.closest("a")) show(false);
-  });
-  document.addEventListener("pointerdown", event => {
-    if (!nav.contains(event.target)) show(false);
-  });
-  nav.addEventListener("focusout", event => {
-    if (!nav.contains(event.relatedTarget)) show(false);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !links.hidden) {
-      if (nav.contains(document.activeElement)) toggle.focus({preventScroll:true});
-      show(false);
+  window.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved && event.pointerType === "touch" && Math.abs(dy) > Math.abs(dx)) {
+      drag = null;
+      return;
     }
+    if (!drag.moved) {
+      drag.moved = true;
+      drag.pick.setPointerCapture(drag.id);
+      spread.querySelector(".on-top")?.classList.remove("on-top");
+      drag.pick.classList.add("on-top", "dragging");
+    }
+    const x = drag.x + Math.max(drag.left, Math.min(drag.right, dx));
+    const y = drag.y + Math.max(drag.top, Math.min(drag.bottom, dy));
+    drag.pick.style.translate = x + "px " + y + "px";
+    drag.pick.dataset.x = x;
+    drag.pick.dataset.y = y;
   });
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    cancelClick = Boolean(drag.moved);
+    drag.pick.classList.remove("dragging");
+    drag = null;
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  spread.addEventListener("click", event => {
+    if (cancelClick && event.detail) {
+      event.stopImmediatePropagation();
+      cancelClick = false;
+    }
+  }, true);
+  let layoutWidth = spread.clientWidth;
+  new ResizeObserver(() => {
+    if (spread.clientWidth === layoutWidth) return;
+    layoutWidth = spread.clientWidth;
+    for (const pick of spread.children) {
+      pick.style.translate = "";
+      delete pick.dataset.x;
+      delete pick.dataset.y;
+    }
+  }).observe(spread);
 })();
