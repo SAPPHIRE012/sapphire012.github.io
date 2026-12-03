@@ -1,0 +1,16 @@
+/* The canvas has no layout footprint. Only the narrow ink stroke overlays the paper. */
+body{position:relative}
+.ink-trail{
+  position:absolute;inset:0 0 auto;width:100%;display:block;
+  pointer-events:none;overflow:hidden;z-index:1;
+  color:var(--trail-color,#2249b8);
+}
+.ink-trail-path{
+  fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;
+  stroke-linejoin:round;opacity:.73;vector-effect:non-scaling-stroke;
+}
+.ink-trail-pen{fill:currentColor}
+.ink-trail.ink-still .ink-trail-path{opacity:.48}
+.ink-trail.ink-still .ink-trail-pen{display:none}
+@media(max-width:700px){.ink-trail-path{stroke-width:1.05;opacity:.61}}
+@media print{.ink-trail{display:none}}

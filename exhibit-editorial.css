@@ -1,0 +1,99 @@
+.cover-copy .author-name { width: clamp(131px, 27vw, 182px); vertical-align: -.12em; margin-right: clamp(3px,.7vw,11px); }
+.author-name .name-ink, .studio-alias img, .footer-name img { display: block; height: auto; }
+.author-name .name-ink { width: 100%; overflow: visible; }
+.name-ink > g { stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; }
+.cover-copy h1 .studio-alias { display: inline-block; vertical-align: -.66em; }
+.studio-alias img { width: clamp(96px,19.5vw,126px); }
+.footer-name img { width: 97px; }
+.signature-trace { fill: none; stroke: white; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-writing .signature-trace {
+    stroke-dasharray: 1;
+    animation: signature-write var(--duration) cubic-bezier(.3,.08,.5,.96) var(--start) both;
+  }
+}
+@keyframes signature-write {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.honor-story { max-width: 940px; margin-inline: auto; }
+.honor-story + .honor-story { margin-top: clamp(64px, 9vw, 122px); }
+.honor-story > header { margin-inline: auto; max-width: 620px; text-align: center; }
+.honor-story > header h3 { font-size: clamp(23px, 2.4vw, 34px); }
+.honor-story > header p { max-width: 36em; margin: 9px auto 0; }
+.honors h2 { margin-bottom: clamp(32px, 5vw, 72px); }
+.story-credit { width: fit-content; max-width: 100%; display: flex; gap: clamp(12px, 2.2vw, 27px); align-items: center; margin: 18px auto 0; }
+.story-credit > a, .repost-print { display: block; flex: none; transform: rotate(-2deg); }
+.story-credit img, .repost-print img { width: 100%; height: auto; display: block; box-shadow: 0 3px 8px #122a571a; }
+.story-credit > a { width: clamp(78px, 10vw, 104px); }
+.story-credit figcaption { display: grid; gap: 3px; color: var(--ink); line-height: 1.6; }
+.story-credit strong, .source-title { font-size: clamp(13px, 1.3vw, 17px); color: var(--blue); }
+.story-credit figcaption span, .film-response cite { font-size: 12px; color: var(--muted); }
+.press-credit > a { width: clamp(78px, 12vw, 140px); }
+.source-title:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+#character-originals { width: min(100%, 780px); margin: clamp(20px, 3vw, 45px) auto; }
+.figure-line { display: flex; position: relative; isolation: isolate; align-items: center; padding: 3% 1% 5%; }
+.figure-line::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 27% -1% 19%; border-top: 1px dashed #485fb168;
+  border-radius: 50%; transform: rotate(-3deg);
+}
+.character-print { width: 25%; transform: translateY(var(--figure-y)) rotate(var(--figure-angle)); }
+.character-print:nth-child(1) { --figure-y: 7%; --figure-angle: -6deg; }
+.character-print:nth-child(2) { --figure-y: -7%; --figure-angle: 3deg; }
+.character-print:nth-child(3) { --figure-y: 8%; --figure-angle: -3deg; }
+.character-print:nth-child(4) { --figure-y: -4%; --figure-angle: 5deg; }
+.character-print img { width: 100%; height: auto; display: block; }
+.character-objects { width: min(72%, 420px); display: block; margin: 8px auto 16px; transform: rotate(-1deg); }
+.character-objects img { width: 100%; height: auto; display: block; }
+.character-objects:hover, .character-objects:focus-visible { transform: rotate(0); }
+@keyframes character-lift { from { transform: translateY(0) } to { transform: translateY(-4px) rotate(1.5deg) } }
+@media (prefers-reduced-motion: no-preference) {
+  .character-print img { animation: character-lift 4.2s ease-in-out infinite alternate; }
+  .character-print:nth-child(2) img { animation-delay: -2.1s; }
+  .character-print:nth-child(3) img { animation-delay: -.8s; }
+  .character-print:nth-child(4) img { animation-delay: -3s; }
+  html[data-motion=paused] .character-print img { animation-play-state: paused; }
+  html[data-motion=playing] :is(.character-objects,.story-credit > a,.repost-print) { transition: transform .3s ease; }
+  html[data-motion=playing] :is(.story-credit > a,.repost-print):is(:hover,:focus-visible) { transform: translateY(-2px) rotate(0); }
+}
+
+.case-banquet .card-meta, .case-herbs .card-meta { margin: 0 0 5px; }
+.case-banquet .case-media { width: 97%; margin: 21px auto 13px; }
+.project-award { color: var(--blue); font-size: clamp(13px,1.2vw,16px); line-height: 1.6; width: fit-content; margin: 12px auto 0; }
+.project-award::before { content: "✧"; display: inline-block; margin-right: .5em; }
+.case-herbs .case-media { margin-top: 19px; }
+.film-caption { display: block; margin: 0 0 15px; }
+.film-caption p { max-width: 29em; margin-top: 5px; font-size: 15px; color: var(--muted); line-height: 1.75; }
+.film-excerpt { background: #181f29; }
+.film-work > .case-invite { margin-top: 9px; }
+.film-response { display: flex; align-items: center; gap: 15px; margin-top: 18px; }
+.film-response .film-quote { margin: 0; padding: 0 0 0 12px; }
+.film-response .repost-print { width: clamp(85px, 9vw, 145px); }
+@media (max-width:650px) {
+  .honor-story > header { text-align: left; }
+  .honor-story > header p { font-size: 15px; margin-left: 0; }
+  .figure-line { margin: 0 -2%; }
+  .story-credit figcaption { gap: 1px; }
+  .case-herbs .card-meta, .case-herbs .case-desc { grid-column: 2; }
+  .case-herbs .case-media { grid-column: 1; grid-row: 1/3; margin: 0 auto; }
+  .film-response { gap: 9px; }
+  .film-response .film-quote { font-size: 14px; }
+  .film-works { row-gap: 36px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion=playing] .object-card .object-mat { transition: transform .45s cubic-bezier(.22,.76,.26,1); }
+  html[data-motion=playing] .object-card:is(:hover,:focus-visible,:active) .object-mat { transform: translateY(-5px) rotate(-2deg); }
+  @supports (animation-timeline: view()) {
+    html[data-motion=playing] .object-card img {
+      animation: object-unfold both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes object-unfold { from { translate: 0 13px; rotate: -3deg; } to { translate: 0 0; rotate: 0deg; } }
+  }
+}
